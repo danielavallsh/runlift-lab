@@ -1,0 +1,18 @@
+{
+  "name": "RunLift Lab - Fuerza & Running",
+  "short_name": "RunLift Lab",
+  "description": "Planificación y registro inteligente de fuerza para corredores",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
