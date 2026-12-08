@@ -15,6 +15,7 @@ import {
   ScheduledSession
 } from '../types/workout';
 import { EIGHT_WEEK_PHASES } from '../data/initialProgram';
+import { RUN_SUBTYPES } from '../data/runSubtypes';
 import { detectScheduleConflicts, getReadinessRecommendation } from '../utils/scheduleAdvisor';
 
 interface DashboardProps {
@@ -71,6 +72,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
     weekSessions.find((s) => s.date === todayStr) ||
     weekSessions.find((s) => s.status === 'pending' && s.type !== 'rest');
 
+  const todayRunMeta =
+    todaySession?.type === 'running' && todaySession.runningSubType
+      ? RUN_SUBTYPES[todaySession.runningSubType]
+      : undefined;
+
   const upcomingSessions = weekSessions
     .filter((s) => s.date >= todayStr && s.id !== todaySession?.id)
     .slice(0, 3);
@@ -105,10 +111,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* Tarjeta Principal: Entrenamiento de Hoy */}
       <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 border border-slate-800 p-5 text-white shadow-lg">
         <div className="flex items-center justify-between mb-3">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">
-            <Sparkles className="w-3.5 h-3.5" />
-            {todaySession?.date === todayStr ? 'Toca Hoy' : 'Próxima Sesión'}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">
+              <Sparkles className="w-3.5 h-3.5" />
+              {todaySession?.date === todayStr ? 'Toca Hoy' : 'Próxima Sesión'}
+            </span>
+            {todayRunMeta && (
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
+                {todayRunMeta.shortLabel}
+              </span>
+            )}
+          </div>
           {todaySession && (
             <span className="text-xs text-slate-400 flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" /> {todaySession.durationMinutes} min
@@ -120,7 +133,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <>
             <h2 className="text-xl font-bold leading-snug">{todaySession.title}</h2>
             <p className="text-sm text-slate-300 mt-1">
-              {todaySession.notes || 'Planificación adaptada a tu perfil running + fuerza.'}
+              {todaySession.notes ||
+                todayRunMeta?.description ||
+                'Planificación adaptada a tu perfil running + fuerza.'}
             </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
@@ -178,8 +193,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
               Aviso de coordinación Fuerza / Running
             </p>
             {conflicts.map((c, idx) => (
-              <p key={idx} className="text-slate-700 dark:text-slate-300">
-                {c.message}
+              <p
+                key={c.sessionId ? `${c.sessionId}-${idx}` : idx}
+                className="text-slate-700 dark:text-slate-300"
+              >
+                {c.reason}
               </p>
             ))}
           </div>
@@ -282,6 +300,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             weekday: 'short',
             day: 'numeric'
           });
+          const runSubLabel =
+            session.type === 'running' && session.runningSubType
+              ? RUN_SUBTYPES[session.runningSubType]?.shortLabel
+              : undefined;
+
           return (
             <div
               key={session.id}
@@ -301,6 +324,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <p className="text-sm font-medium">{session.title}</p>
                   <p className="text-xs text-slate-500 capitalize">
                     {dayName} · {session.durationMinutes} min
+                    {runSubLabel ? ` · ${runSubLabel}` : ''}
                   </p>
                 </div>
               </div>
