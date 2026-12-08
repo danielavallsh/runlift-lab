@@ -1,6 +1,6 @@
-import { RunSubtype, RunSubtypeMeta } from '../types/workout';
+import { RunningSubType, RunSubtypeMeta } from '../types/workout';
 
-export const RUN_SUBTYPES: Record<RunSubtype, RunSubtypeMeta> = {
+export const RUN_SUBTYPES: Record<RunningSubType, RunSubtypeMeta> = {
   rodaje: {
     id: 'rodaje',
     label: 'Rodaje continuo',
