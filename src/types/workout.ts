@@ -158,3 +158,28 @@ export interface AppDatabase {
   workoutLogs: CompletedWorkoutLog[];
   readinessHistory: ReadinessEntry[];
 }
+
+export type RunSubtype = 'rodaje' | 'series' | 'tempo' | 'tirada_larga';
+
+export type FatigueLevel = 1 | 2 | 3 | 4; // 1 = baja, 4 = muy alta
+
+export type MuscleFocus = 'pierna' | 'tren_superior' | 'full_body' | 'descanso';
+
+export interface RunSubtypeMeta {
+  id: RunSubtype;
+  label: string;
+  shortLabel: string;
+  defaultDurationMin: number; // Ej: 40-50 min habitual
+  fatigueScore: FatigueLevel;
+  minRestDaysBeforeHeavyLeg: number; // Días de margen recomendados antes de fuerza de pierna
+  description: string;
+}
+
+export interface RunningSessionData {
+  runType: RunSubtype;
+  durationMin: number;
+  distanceKm?: number;
+  avgPaceMinPerKm?: string; // Ej: "4:45"
+  rpe?: number; // Esfuerzo percibido del 1 al 10
+  fatigueScore: FatigueLevel; // Se calcula por defecto desde runType, pero puede ajustarse
+}
