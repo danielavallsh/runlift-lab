@@ -71,9 +71,30 @@ export interface WorkoutRoutine {
 
 export type ActivityType = 'strength' | 'running' | 'rest';
 
-export type RunningSubType = 'quality' | 'easy' | 'long';
+export type RunningSubType = 'rodaje' | 'series' | 'tempo' | 'tirada_larga';
+
+export type FatigueLevel = 1 | 2 | 3 | 4; // 1 = baja, 4 = muy alta
 
 export type SessionStatus = 'pending' | 'completed' | 'postponed';
+
+export interface RunSubtypeMeta {
+  id: RunningSubType;
+  label: string;
+  shortLabel: string;
+  defaultDurationMin: number;
+  fatigueScore: FatigueLevel;
+  minRestDaysBeforeHeavyLeg: number;
+  description: string;
+}
+
+export interface RunningSessionData {
+  runType: RunningSubType;
+  durationMin: number;
+  distanceKm?: number;
+  avgPaceMinPerKm?: string; // Ej: "4:45"
+  rpe?: number; // 1-10 Esfuerzo percibido
+  fatigueScore: FatigueLevel;
+}
 
 export interface ScheduledSession {
   id: string;
@@ -84,6 +105,9 @@ export interface ScheduledSession {
   status: SessionStatus;
   routineId?: string; // Si es fuerza
   runningSubType?: RunningSubType; // Si es running
+  runningData?: RunningSessionData; // Detalle opcional (subtipo, ritmo, RPE, fatiga)
+  fatigueScore?: FatigueLevel; // Útil para el motor de reajuste semanal
+  locked?: boolean; // Evita mover esta sesión al reprogramar la semana
   notes?: string;
   // Campos preparados para el futuro Módulo de Running (Fase 2)
   runningMetrics?: {
@@ -157,29 +181,4 @@ export interface AppDatabase {
   schedule: ScheduledSession[];
   workoutLogs: CompletedWorkoutLog[];
   readinessHistory: ReadinessEntry[];
-}
-
-export type RunSubtype = 'rodaje' | 'series' | 'tempo' | 'tirada_larga';
-
-export type FatigueLevel = 1 | 2 | 3 | 4; // 1 = baja, 4 = muy alta
-
-export type MuscleFocus = 'pierna' | 'tren_superior' | 'full_body' | 'descanso';
-
-export interface RunSubtypeMeta {
-  id: RunSubtype;
-  label: string;
-  shortLabel: string;
-  defaultDurationMin: number; // Ej: 40-50 min habitual
-  fatigueScore: FatigueLevel;
-  minRestDaysBeforeHeavyLeg: number; // Días de margen recomendados antes de fuerza de pierna
-  description: string;
-}
-
-export interface RunningSessionData {
-  runType: RunSubtype;
-  durationMin: number;
-  distanceKm?: number;
-  avgPaceMinPerKm?: string; // Ej: "4:45"
-  rpe?: number; // Esfuerzo percibido del 1 al 10
-  fatigueScore: FatigueLevel; // Se calcula por defecto desde runType, pero puede ajustarse
 }
