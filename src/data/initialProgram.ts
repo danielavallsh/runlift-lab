@@ -1,4 +1,9 @@
-import { AppDatabase, WorkoutRoutine, ScheduledSession, CompletedWorkoutLog } from '../types/workout';
+import {
+  AppDatabase,
+  WorkoutRoutine,
+  ScheduledSession,
+  CompletedWorkoutLog
+} from '../types/workout';
 import { INITIAL_EXERCISES } from './exercises';
 
 export const INITIAL_ROUTINES: WorkoutRoutine[] = [
@@ -9,12 +14,48 @@ export const INITIAL_ROUTINES: WorkoutRoutine[] = [
     focus: 'lower',
     estimatedMinutes: 35,
     exercises: [
-      { exerciseId: 'ex-goblet-squat', sets: 3, targetReps: '10-12', restSeconds: 75, notes: 'Controla la bajada en 2 segundos' },
-      { exerciseId: 'ex-rdl', sets: 3, targetReps: '10', restSeconds: 75, notes: 'Puedes usar barra larga o mancuernas' },
-      { exerciseId: 'ex-reverse-lunge', sets: 2, targetReps: '8', restSeconds: 60, notes: '8 repeticiones por cada pierna' },
-      { exerciseId: 'ex-glute-bridge', sets: 2, targetReps: '12-15', restSeconds: 60, notes: 'Pausa de 1s arriba apretando glúteos' },
-      { exerciseId: 'ex-calf-raise', sets: 3, targetReps: '15', restSeconds: 45, notes: 'Subida explosiva, bajada lenta' },
-      { exerciseId: 'ex-plank', sets: 2, targetReps: '30-40s', restSeconds: 45, notes: 'Mantén pelvis neutra' }
+      {
+        exerciseId: 'ex-goblet-squat',
+        sets: 3,
+        targetReps: '10-12',
+        restSeconds: 75,
+        notes: 'Controla la bajada en 2 segundos'
+      },
+      {
+        exerciseId: 'ex-rdl',
+        sets: 3,
+        targetReps: '10',
+        restSeconds: 75,
+        notes: 'Puedes usar barra larga o mancuernas'
+      },
+      {
+        exerciseId: 'ex-reverse-lunge',
+        sets: 2,
+        targetReps: '8',
+        restSeconds: 60,
+        notes: '8 repeticiones por cada pierna'
+      },
+      {
+        exerciseId: 'ex-glute-bridge',
+        sets: 2,
+        targetReps: '12-15',
+        restSeconds: 60,
+        notes: 'Pausa de 1s arriba apretando glúteos'
+      },
+      {
+        exerciseId: 'ex-calf-raise',
+        sets: 3,
+        targetReps: '15',
+        restSeconds: 45,
+        notes: 'Subida explosiva, bajada lenta'
+      },
+      {
+        exerciseId: 'ex-plank',
+        sets: 2,
+        targetReps: '30-40s',
+        restSeconds: 45,
+        notes: 'Mantén pelvis neutra'
+      }
     ]
   },
   {
@@ -24,13 +65,53 @@ export const INITIAL_ROUTINES: WorkoutRoutine[] = [
     focus: 'upper',
     estimatedMinutes: 35,
     exercises: [
-      { exerciseId: 'ex-dumbbell-row', sets: 3, targetReps: '12', restSeconds: 60, notes: 'Junta escápulas sin encoger hombros' },
-      { exerciseId: 'ex-shoulder-press', sets: 3, targetReps: '10', restSeconds: 75, notes: 'Abdomen firme para no arquear lumbar' },
-      { exerciseId: 'ex-floor-press', sets: 3, targetReps: '10-12', restSeconds: 60, notes: 'Toca suavemente el suelo con los codos' },
-      { exerciseId: 'ex-bicep-curl', sets: 2, targetReps: '12', restSeconds: 45 },
-      { exerciseId: 'ex-tricep-ext', sets: 2, targetReps: '12', restSeconds: 45 },
-      { exerciseId: 'ex-bird-dog', sets: 2, targetReps: '10', restSeconds: 45, notes: '10 repeticiones controladas por lado' },
-      { exerciseId: 'ex-side-plank', sets: 2, targetReps: '25-30s', restSeconds: 45, notes: '25-30s por cada lado' }
+      {
+        exerciseId: 'ex-dumbbell-row',
+        sets: 3,
+        targetReps: '12',
+        restSeconds: 60,
+        notes: 'Junta escápulas sin encoger hombros'
+      },
+      {
+        exerciseId: 'ex-shoulder-press',
+        sets: 3,
+        targetReps: '10',
+        restSeconds: 75,
+        notes: 'Abdomen firme para no arquear lumbar'
+      },
+      {
+        exerciseId: 'ex-floor-press',
+        sets: 3,
+        targetReps: '10-12',
+        restSeconds: 60,
+        notes: 'Toca suavemente el suelo con los codos'
+      },
+      {
+        exerciseId: 'ex-bicep-curl',
+        sets: 2,
+        targetReps: '12',
+        restSeconds: 45
+      },
+      {
+        exerciseId: 'ex-tricep-ext',
+        sets: 2,
+        targetReps: '12',
+        restSeconds: 45
+      },
+      {
+        exerciseId: 'ex-bird-dog',
+        sets: 2,
+        targetReps: '10',
+        restSeconds: 45,
+        notes: '10 repeticiones controladas por lado'
+      },
+      {
+        exerciseId: 'ex-side-plank',
+        sets: 2,
+        targetReps: '25-30s',
+        restSeconds: 45,
+        notes: '25-30s por cada lado'
+      }
     ]
   }
 ];
@@ -40,25 +121,30 @@ export const EIGHT_WEEK_PHASES = [
     weeks: [1, 2],
     title: 'Fase 1: Adaptación Técnica',
     summary: '2 series por ejercicio, pesos moderados y prioridad absoluta a la técnica.',
-    advice: 'Mantén tus 3 días habituales de running sin añadir intensidad extra. Deja 1-2 repeticiones en recámara.'
+    advice:
+      'Mantén tus 3 días habituales de running sin añadir intensidad extra. Deja 1-2 repeticiones en recámara.'
   },
   {
     weeks: [3, 4],
     title: 'Fase 2: Consolidación',
     summary: 'Incorpora el volumen completo (3 series en básicos) y ajusta tus cargas base.',
-    advice: 'Mantén tus kilómetros semanales (7-8 km por sesión). Evalúa cómo responden tus piernas el martes.'
+    advice:
+      'Mantén tus sesiones de carrera (40-50 min). Evalúa cómo responden tus piernas tras los días de calidad y fuerza.'
   },
   {
     weeks: [5, 6],
     title: 'Fase 3: Progresión Gradual',
     summary: 'Aumenta ligeramente el peso o controla el tempo cuando completes todas las reps.',
-    advice: 'Evita subir simultáneamente los km de carrera y los kilos de fuerza en la misma semana.'
+    advice:
+      'Evita encadenar sesiones exigentes de carrera (series, tempo o tirada larga) y fuerza de pierna sin margen.'
   },
   {
     weeks: [7, 8],
     title: 'Fase 4: Evaluación y Rendimiento',
-    summary: 'Consolida mejoras, evalúa recuperación y observa la soltura en tus rodajes largos.',
-    advice: 'Compara tus sensaciones y registros con la Semana 1 antes de iniciar un nuevo bloque.'
+    summary:
+      'Consolida mejoras, evalúa recuperación y observa la soltura en tus rodajes y tiradas largas.',
+    advice:
+      'Compara tus sensaciones y registros con la Semana 1 antes de iniciar un nuevo bloque.'
   }
 ];
 
@@ -84,17 +170,19 @@ export function generateCurrentWeekSchedule(referenceDate = new Date()): Schedul
       durationMinutes: 35,
       status: 'pending',
       routineId: 'routine-a',
+      fatigueScore: 4,
       notes: 'Rutina de tren inferior adaptada a running'
     },
     {
       id: 'sched-tue',
       date: formatDate(1),
       type: 'running',
-      title: 'Running: Entrenamiento de calidad',
+      title: 'Running: Series / Intervalos',
       durationMinutes: 45,
       status: 'pending',
-      runningSubType: 'quality',
-      notes: 'Según planificación de tu app de running (~7-8 km)'
+      runningSubType: 'series',
+      fatigueScore: 4,
+      notes: 'Sesión de series / calidad (~40-50 min)'
     },
     {
       id: 'sched-wed',
@@ -103,17 +191,19 @@ export function generateCurrentWeekSchedule(referenceDate = new Date()): Schedul
       title: 'Descanso o movilidad suave',
       durationMinutes: 15,
       status: 'pending',
-      notes: 'Recuperación activa tras calidad'
+      fatigueScore: 1,
+      notes: 'Recuperación activa tras series'
     },
     {
       id: 'sched-thu',
       date: formatDate(3),
       type: 'running',
-      title: 'Running: Rodaje suave',
-      durationMinutes: 42,
+      title: 'Running: Rodaje continuo',
+      durationMinutes: 45,
       status: 'pending',
-      runningSubType: 'easy',
-      notes: 'Ritmo cómodo ~5:50 min/km, FC ~155 ppm'
+      runningSubType: 'rodaje',
+      fatigueScore: 2,
+      notes: 'Rodaje cómodo ~40-50 min'
     },
     {
       id: 'sched-fri',
@@ -123,17 +213,19 @@ export function generateCurrentWeekSchedule(referenceDate = new Date()): Schedul
       durationMinutes: 35,
       status: 'pending',
       routineId: 'routine-b',
-      notes: 'Deja las piernas frescas para el rodaje largo del sábado'
+      fatigueScore: 2,
+      notes: 'Deja las piernas frescas para la tirada larga del sábado'
     },
     {
       id: 'sched-sat',
       date: formatDate(5),
       type: 'running',
-      title: 'Running: Rodaje largo',
+      title: 'Running: Tirada larga',
       durationMinutes: 50,
       status: 'pending',
-      runningSubType: 'long',
-      notes: 'Tirada larga semanal (8 km aprox.)'
+      runningSubType: 'tirada_larga',
+      fatigueScore: 3,
+      notes: 'Tirada larga semanal (~40-50 min)'
     },
     {
       id: 'sched-sun',
@@ -142,6 +234,7 @@ export function generateCurrentWeekSchedule(referenceDate = new Date()): Schedul
       title: 'Descanso completo',
       durationMinutes: 0,
       status: 'pending',
+      fatigueScore: 1,
       notes: 'Recuperación semanal'
     }
   ];
@@ -194,7 +287,8 @@ export function generateDemoLogs(): CompletedWorkoutLog[] {
       routineName: 'Fuerza A: Tren Inferior y Core (Demo)',
       durationMinutes: 36,
       preWorkoutReadiness: 'optimal',
-      generalNotes: '[Ejemplo inicial] Buena sensación, sin agujetas al correr al día siguiente.',
+      generalNotes:
+        '[Ejemplo inicial] Buena sensación, sin agujetas al correr al día siguiente.',
       exercises: [
         {
           exerciseId: 'ex-goblet-squat',
@@ -225,7 +319,7 @@ export function generateDemoLogs(): CompletedWorkoutLog[] {
 
 export function createDefaultDatabase(): AppDatabase {
   return {
-    version: '1.0.0',
+    version: '1.1.0',
     settings: {
       maxEquipmentWeightKg: 20,
       defaultRestSeconds: 60,
